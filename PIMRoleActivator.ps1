@@ -178,7 +178,7 @@ function Set-Theme {
         $brush.Freeze()
         $window.Resources[$entry.Key] = $brush.PSObject.BaseObject   # WPF rejects PowerShell's wrapped object
     }
-    $ui.BtnTheme.Content = if ($Theme -eq "Dark") { "Light" } else { "Dark" }
+    $ui.BtnTheme.Content = if ($Theme -eq "Dark") { "Light theme" } else { "Dark theme" }
     Set-TitleBar
 }
 
@@ -391,7 +391,6 @@ function Show-Snapshot {
         $Active.Add([PimActive]@{ Key = $a.Key; Name = $a.Name; Scope = $a.Scope; Permanent = $a.Permanent; StartUtc = $a.StartUtc; EndUtc = $a.EndUtc })
     }
     $ui.TxtAccount.Text = if ($Snapshot.TenantName) { "$($Snapshot.Account)  |  $($Snapshot.TenantName)" } else { $Snapshot.Account }
-    $ui.TxtAccount.ToolTip = "Tenant ID: $($Snapshot.TenantId)`nPermissions: $($Snapshot.Scopes)"
     Update-Countdowns
     Update-RoleView
     Update-ActivateButton
@@ -463,6 +462,7 @@ function Connect-App {
     Start-EngineJob -Command "Invoke-EngineConnect" -Arguments @{ IncludeAzure = $azure } -Status "Connecting" -OnDone {
         param($snapshot)
         Set-Connected $true
+        Write-Log "Tenant ID: $($snapshot.TenantId). Permissions: $($snapshot.Scopes)."
         Show-Snapshot $snapshot @()
         Update-SetList $script:Settings.LastSet
         Invoke-RoleSet ([string]$ui.CmbSet.SelectedItem)
@@ -683,6 +683,7 @@ function Invoke-ScreenshotRun {
     if ($Roles.Count -ne 14) { throw "Expected 14 sample roles, found $($Roles.Count)" }
     Save-Screenshot "main-light"
     Set-Theme "Dark"; Save-Screenshot "main-dark"
+    $ui.CmbSet.IsDropDownOpen = $true; Wait-Ui 700; $ui.CmbSet.IsDropDownOpen = $false
     Set-Theme "Light"
     ($Roles | Where-Object { $_.Name -like "Conditional*" }).IsChecked = $true
     ($Roles | Where-Object { $_.Name -like "Exchange*" }).IsChecked = $true

@@ -4,6 +4,7 @@
         WindowStartupLocation="CenterScreen" Background="{DynamicResource Bg}" Foreground="{DynamicResource Ink}"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display" SnapsToDevicePixels="True">
+  <!-- No tooltips here: opening one can stop the window responding when it is hosted by PowerShell -->
   <Window.Resources>
     <!-- Colours. The app swaps these for the dark set at run time. -->
     <SolidColorBrush x:Key="Bg" Color="#F3F5F6"/>
@@ -278,13 +279,6 @@
       </Setter>
     </Style>
 
-    <Style TargetType="ToolTip">
-      <Setter Property="Background" Value="{DynamicResource Surface}"/>
-      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
-      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
-      <Setter Property="MaxWidth" Value="420"/>
-    </Style>
-
     <Style x:Key="Label" TargetType="TextBlock">
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Margin" Value="0,0,0,6"/>
@@ -302,7 +296,7 @@
 
     <!-- One eligible role -->
     <DataTemplate x:Key="RoleRow">
-      <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Padding="12,9" AutomationProperties.Name="{Binding FullName}" ToolTip="{Binding Description}">
+      <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Padding="12,9" AutomationProperties.Name="{Binding FullName}">
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -312,7 +306,7 @@
             <TextBlock TextTrimming="CharacterEllipsis">
               <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="{Binding ScopeNote, Mode=OneWay}" Foreground="{DynamicResource Muted}"/>
             </TextBlock>
-            <TextBlock Text="{Binding Description}" Foreground="{DynamicResource Muted}" FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+            <TextBlock Text="{Binding Description}" Foreground="{DynamicResource Muted}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
           </StackPanel>
           <TextBlock Grid.Column="1" Text="{Binding ActiveText}" Foreground="{DynamicResource Good}" FontSize="12.5" FontWeight="SemiBold"
                      VerticalAlignment="Center" Margin="14,0,2,0"/>
@@ -328,7 +322,7 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
           <TextBlock Grid.Column="1" Text="{Binding Left}" Margin="10,0,0,0">
             <TextBlock.Style>
               <Style TargetType="TextBlock">
@@ -398,8 +392,8 @@
       <!-- Header -->
       <DockPanel Margin="20,14,20,12" LastChildFill="True">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button x:Name="BtnTheme" Content="Dark" Style="{StaticResource Quiet}" ToolTip="Switch between light and dark"/>
-          <Button x:Name="BtnRefresh" Content="Refresh" Margin="8,0,0,0" ToolTip="Reload your roles (F5)" Visibility="Collapsed"/>
+          <Button x:Name="BtnTheme" Content="Dark theme" Style="{StaticResource Quiet}"/>
+          <Button x:Name="BtnRefresh" Content="Refresh" Margin="8,0,0,0" Visibility="Collapsed"/>
           <Button x:Name="BtnDisconnect" Content="Disconnect" Margin="8,0,0,0" Visibility="Collapsed"/>
         </StackPanel>
         <StackPanel VerticalAlignment="Center">
@@ -442,9 +436,9 @@
                 <ColumnDefinition Width="200"/>
                 <ColumnDefinition Width="Auto"/>
               </Grid.ColumnDefinitions>
-              <TextBox x:Name="TxtSearch" Tag="Search roles or scopes" AutomationProperties.Name="Search roles or scopes" ToolTip="Ctrl+F"/>
-              <ComboBox x:Name="CmbSet" Grid.Column="2" AutomationProperties.Name="Role set" ToolTip="Tick a saved group of roles"/>
-              <Button x:Name="BtnSaveSet" Grid.Column="3" Content="Save set" Style="{StaticResource Quiet}" Margin="4,0,-6,0" ToolTip="Save the ticked roles as a set, or remove a set"/>
+              <TextBox x:Name="TxtSearch" Tag="Search roles or scopes" AutomationProperties.Name="Search roles or scopes"/>
+              <ComboBox x:Name="CmbSet" Grid.Column="2" AutomationProperties.Name="Role set"/>
+              <Button x:Name="BtnSaveSet" Grid.Column="3" Content="Save set" Style="{StaticResource Quiet}" Margin="4,0,-6,0"/>
             </Grid>
             <DockPanel Grid.Row="1" Margin="16,0,16,8" LastChildFill="False">
               <Border Background="{DynamicResource Bg}" CornerRadius="6" Padding="3">
@@ -513,7 +507,7 @@
                   <RadioButton x:Name="Dur2" GroupName="Duration" Content="2h" Style="{StaticResource Segment}" AutomationProperties.Name="2 hours"/>
                   <RadioButton x:Name="Dur4" GroupName="Duration" Content="4h" Style="{StaticResource Segment}" AutomationProperties.Name="4 hours" IsChecked="True"/>
                   <RadioButton x:Name="Dur8" GroupName="Duration" Content="8h" Style="{StaticResource Segment}" AutomationProperties.Name="8 hours"/>
-                  <RadioButton x:Name="DurMax" GroupName="Duration" Content="Max" Style="{StaticResource Segment}" AutomationProperties.Name="Longest allowed" ToolTip="The longest each role's policy allows"/>
+                  <RadioButton x:Name="DurMax" GroupName="Duration" Content="Max" Style="{StaticResource Segment}" AutomationProperties.Name="Longest allowed"/>
                 </UniformGrid>
               </Border>
               <Button x:Name="BtnActivate" Content="Activate" Style="{StaticResource Primary}" Margin="0,18,0,0" IsEnabled="False"/>

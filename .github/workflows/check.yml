@@ -16,8 +16,10 @@ jobs:
       - name: Engine tests (Windows PowerShell 5.1)
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/Engine.Tests.ps1
       - name: Run the window with sample roles (PowerShell 7)
+        timeout-minutes: 3
         run: pwsh -NoProfile -STA -File PIMRoleActivator.ps1 -Screenshots screenshots/ps7
       - name: Run the window with sample roles (Windows PowerShell 5.1)
+        timeout-minutes: 3
         run: powershell -NoProfile -STA -ExecutionPolicy Bypass -File PIMRoleActivator.ps1 -Screenshots screenshots/ps51
       - name: Install and uninstall
         shell: powershell

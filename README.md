@@ -28,6 +28,7 @@ You're about to sign in with a privileged account, so read [install.ps1](install
 - Caps the duration at each role's policy maximum
 - Tells you which roles are active, waiting for approval or failed, and why
 - Light and dark themes
+- `Ctrl+F` to search, `F5` to refresh
 
 <img src="docs/results.png" alt="Results after activating: each role shown as active, waiting for approval or failed" width="700">
 
