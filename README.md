@@ -30,9 +30,29 @@ You're about to sign in with a privileged account, so read [install.ps1](install
 - Light and dark themes
 - `Ctrl+F` to search, `F5` to refresh
 
+Want a look first? Choose **Try it with sample roles** on the start page. Nothing is sent to Microsoft.
+
+## How to use it
+
+**1. Sign in.** Choose whether to include Azure resource roles, then sign in with the account that holds your eligible roles. The first sign-in takes longer, because the app installs the Microsoft modules it needs. If you include Azure, you may be asked to sign in twice.
+
+<img src="docs/welcome.png" alt="The start page with the sign-in button and the option to include Azure resource roles" width="700">
+
+**2. Tick your roles.** Pick a role set to tick a whole group at once, or search and tick your own. **Save set** keeps the ticked roles as a set for next time.
+
+**3. Set the reason and duration, then activate.** You see exactly what will be requested before anything is sent. **Max** uses the longest time each role's policy allows.
+
+<img src="docs/confirm.png" alt="The confirmation listing each role, the reason and the duration" width="700">
+
+**4. Check the results.** Each role shows as active, waiting for approval or failed, with the reason. Failed roles stay ticked so you can try them again.
+
 <img src="docs/results.png" alt="Results after activating: each role shown as active, waiting for approval or failed" width="700">
 
-Want a look first? Choose **Try it with sample roles** on the start page. Nothing is sent to Microsoft.
+**Active now** then counts down the time left on each role.
+
+## If something goes wrong
+
+Select **Show activity** at the bottom of the window to see what happened, or **Open log folder** for the full log. If you [open an issue](https://github.com/cloudwithusamah/entra-pim-role-activator/issues), remove account names, tenant IDs and resource names from the log first.
 
 ## Requirements
 
