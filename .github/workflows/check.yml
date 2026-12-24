@@ -1,0 +1,36 @@
+name: Check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine tests (PowerShell 7)
+        run: pwsh -NoProfile -File tests/Engine.Tests.ps1
+      - name: Engine tests (Windows PowerShell 5.1)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/Engine.Tests.ps1
+      - name: Run the window with sample roles (PowerShell 7)
+        run: pwsh -NoProfile -STA -File PIMRoleActivator.ps1 -Screenshots screenshots/ps7
+      - name: Run the window with sample roles (Windows PowerShell 5.1)
+        run: powershell -NoProfile -STA -ExecutionPolicy Bypass -File PIMRoleActivator.ps1 -Screenshots screenshots/ps51
+      - name: Install and uninstall
+        shell: powershell
+        run: |
+          $env:PIM_SOURCE = $PWD.Path
+          Get-Content install.ps1 -Raw | Invoke-Expression
+          $dir = "$env:LOCALAPPDATA\Programs\PIMRoleActivator"
+          $link = Join-Path ([Environment]::GetFolderPath("Programs")) "PIM Role Activator.lnk"
+          if (-not (Test-Path "$dir\lib\Engine.ps1") -or -not (Test-Path $link)) { throw "Install is incomplete" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\uninstall.ps1"
+          if ((Test-Path $dir) -or (Test-Path $link)) { throw "Uninstall left files behind" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots
