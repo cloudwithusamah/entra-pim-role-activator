@@ -29,7 +29,15 @@ jobs:
           if (-not (Test-Path "$dir\lib\Engine.ps1") -or -not (Test-Path $link)) { throw "Install is incomplete" }
           powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\uninstall.ps1"
           if ((Test-Path $dir) -or (Test-Path $link)) { throw "Uninstall left files behind" }
-      - uses: actions/upload-artifact@v5
+      - name: Install from GitHub, as users do
+        if: github.ref == 'refs/heads/main'
+        shell: powershell
+        run: |
+          Get-Content install.ps1 -Raw | Invoke-Expression
+          $app = "$env:LOCALAPPDATA\Programs\PIMRoleActivator\PIMRoleActivator.ps1"
+          if ((Get-FileHash $app).Hash -ne (Get-FileHash PIMRoleActivator.ps1).Hash) { throw "The installed app is not the one in this commit" }
+          powershell -NoProfile -STA -ExecutionPolicy Bypass -File $app -Screenshots screenshots/installed
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: screenshots

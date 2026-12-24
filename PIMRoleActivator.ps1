@@ -528,7 +528,7 @@ function Start-Activation {
         if ($failed.Count)             { $parts += "$($failed.Count) failed" }
         $title = $parts -join ", "
         $order = @{ Failed = 0; Pending = 1; Submitted = 2; Active = 3; Skipped = 4 }
-        $lines = foreach ($r in ($results | Sort-Object { $order[$_.State] })) { [PimLine]@{ Title = "$($r.Name)$(if ($r.Scope -ne 'Entra ID') { ', ' + $r.Scope })"; Detail = $r.Detail; State = $r.State } }
+        $lines = foreach ($r in ($results | Sort-Object { $order[$_.State] }, Name)) { [PimLine]@{ Title = "$($r.Name)$(if ($r.Scope -ne 'Entra ID') { ', ' + $r.Scope })"; Detail = $r.Detail; State = $r.State } }
         $note = if (-not $outcome.Snapshot) { "Your role list couldn't be reloaded. Use Refresh to try again." }
             elseif ($failed.Count) { "The roles that failed are still ticked, so you can try them again." }
         Set-StatusText $title $(if ($failed.Count) { "Bad" } else { "Muted" })
@@ -695,7 +695,7 @@ function Invoke-ScreenshotRun {
     $ui.TxtSearch.Text = ""
     & $click $ui.BtnLog
     $window.Width = $window.MinWidth; $window.Height = $window.MinHeight
-    Save-Screenshot "smallest"
+    $window.UpdateLayout(); Save-Screenshot "smallest"
     & $click $ui.BtnDisconnect; Wait-EngineJob
     if ($ui.Welcome.Visibility -ne "Visible") { throw "Disconnect should return to the start page" }
 }
