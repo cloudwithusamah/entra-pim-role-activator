@@ -2,6 +2,11 @@
 
 Activate all the Microsoft Entra ID and Azure roles you need, together, from one window. No more clicking through the portal one role at a time every morning.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
+  <img src="docs/light.png" alt="The main window: eligible roles on the left, active roles with time left on the right" width="900">
+</picture>
+
 ## Install
 
 Open PowerShell and run:
@@ -23,6 +28,8 @@ You're about to sign in with a privileged account, so read [install.ps1](install
 - Caps the duration at each role's policy maximum
 - Tells you which roles are active, waiting for approval or failed, and why
 - Light and dark themes
+
+<img src="docs/results.png" alt="Results after activating: each role shown as active, waiting for approval or failed" width="700">
 
 Want a look first? Choose **Try it with sample roles** on the start page. Nothing is sent to Microsoft.
 
