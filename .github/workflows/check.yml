@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Engine tests (PowerShell 7)
         run: pwsh -NoProfile -File tests/Engine.Tests.ps1
       - name: Engine tests (Windows PowerShell 5.1)
@@ -29,7 +29,7 @@ jobs:
           if (-not (Test-Path "$dir\lib\Engine.ps1") -or -not (Test-Path $link)) { throw "Install is incomplete" }
           powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\uninstall.ps1"
           if ((Test-Path $dir) -or (Test-Path $link)) { throw "Uninstall left files behind" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: screenshots

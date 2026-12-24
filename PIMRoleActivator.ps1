@@ -176,7 +176,7 @@ function Set-Theme {
     foreach ($entry in $Palettes[$Theme].GetEnumerator()) {
         $brush = New-Object System.Windows.Media.SolidColorBrush ([System.Windows.Media.ColorConverter]::ConvertFromString($entry.Value))
         $brush.Freeze()
-        $window.Resources[$entry.Key] = $brush
+        $window.Resources[$entry.Key] = $brush.PSObject.BaseObject   # WPF rejects PowerShell's wrapped object
     }
     $ui.BtnTheme.Content = if ($Theme -eq "Dark") { "Light" } else { "Dark" }
     Set-TitleBar
@@ -301,8 +301,8 @@ function Step-Job {
 # =========================
 # Roles on screen
 # =========================
-$Roles  = New-Object System.Collections.ObjectModel.ObservableCollection[object]
-$Active = New-Object System.Collections.ObjectModel.ObservableCollection[object]
+$Roles  = New-Object System.Collections.ObjectModel.ObservableCollection[PimRole]
+$Active = New-Object System.Collections.ObjectModel.ObservableCollection[PimActive]
 $ui.LstRoles.ItemsSource  = $Roles
 $ui.LstActive.ItemsSource = $Active
 $RoleView = [System.Windows.Data.CollectionViewSource]::GetDefaultView($Roles)
@@ -417,7 +417,7 @@ function Show-Dialog {
     $ui.DlgTitle.Text = $Title
     $ui.DlgText.Text = $Text
     Show-Element $ui.DlgText ([bool]$Text)
-    $ui.DlgList.ItemsSource = @($Lines)
+    $ui.DlgList.ItemsSource = [PimLine[]]@($Lines | Where-Object { $_ })
     Show-Element $ui.DlgScroll ([bool]$Lines)
     $ui.DlgOk.Content = $Ok
     Show-Element $ui.DlgCancel $Cancel
